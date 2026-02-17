@@ -328,7 +328,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
           className="tracking-[0.4em] uppercase text-xs md:text-sm mb-6 font-sans font-light"
           style={{ color: "oklch(0.75 0.1 80 / 0.5)" }}
         >
-          Së bashku me familjet e tyre
+          Ne po fejohemi
         </p>
         <h1 className="text-center leading-none">
           <span
