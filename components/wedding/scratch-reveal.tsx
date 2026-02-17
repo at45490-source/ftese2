@@ -27,6 +27,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
   const [showSubtitle, setShowSubtitle] = useState(false)
   const [showHint, setShowHint] = useState(true)
   const [showContinueBtn, setShowContinueBtn] = useState(false)
+  const [overlayReady, setOverlayReady] = useState(false)
   const isDrawingRef = useRef(false)
   const lastPosRef = useRef<{ x: number; y: number } | null>(null)
   const sparklesRef = useRef<Sparkle[]>([])
@@ -205,6 +206,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
         ctx2.fillRect(px, py, 1, 1)
       }
     }
+    setOverlayReady(true)
   }, [])
 
   // Sparkle animation loop
@@ -322,8 +324,11 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
           "radial-gradient(ellipse at center, oklch(0.12 0.025 260) 0%, oklch(0.06 0.02 260) 60%, oklch(0.03 0.015 260) 100%)",
       }}
     >
-      {/* Hidden names underneath the scratch layer */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center z-0 pointer-events-none">
+      {/* Emrat fshehur derisa overlay është gati – shfaqet vetëm scratch nga fillimi */}
+      <div
+        className="absolute inset-0 flex flex-col items-center justify-center z-0 pointer-events-none"
+        style={{ opacity: overlayReady ? 1 : 0 }}
+      >
         <p
           className="tracking-[0.4em] uppercase text-xs md:text-sm mb-6 font-sans font-light"
           style={{ color: "oklch(0.75 0.1 80 / 0.5)" }}
@@ -388,7 +393,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
         )}
       </AnimatePresence>
 
-      {/* Scratch overlay canvas */}
+      {/* Scratch overlay canvas – sfond i artë që nga fillimi që emrat të mos shfaqen para se të vizatohet */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 z-[5] touch-none"
@@ -398,6 +403,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
           cursor: isRevealed ? "default" : "crosshair",
           opacity: isRevealed ? 0 : 1,
           transition: "opacity 1s ease-out",
+          background: "linear-gradient(165deg, #3d3220 0%, #7a6535 30%, #c9a84c 50%, #7a6535 70%, #3d3220 100%)",
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
