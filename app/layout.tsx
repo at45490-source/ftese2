@@ -16,8 +16,8 @@ const _greatVibes = Great_Vibes({
 })
 
 export const metadata: Metadata = {
-  title: 'Qefsere & Abedin - Wedding Invitation',
-  description: 'You are cordially invited to celebrate the wedding of Qefsere & Abedin',
+  title: 'Qefsere & Abedin',
+  description: 'Ftesë për festën e fejesës – Qefsere & Abedin',
   generator: 'v0.app',
   icons: {
     icon: [

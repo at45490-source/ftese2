@@ -322,7 +322,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
           "radial-gradient(ellipse at center, oklch(0.12 0.025 260) 0%, oklch(0.06 0.02 260) 60%, oklch(0.03 0.015 260) 100%)",
       }}
     >
-      {/* Hidden names underneath the scratch layer */}
+      {/* Emrat nën scratch layer */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-0 pointer-events-none">
         <p
           className="tracking-[0.4em] uppercase text-xs md:text-sm mb-6 font-sans font-light"
