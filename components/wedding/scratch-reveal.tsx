@@ -338,7 +338,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
               color: "oklch(0.78 0.13 80)",
             }}
           >
-            Qefsere
+            Linda
           </span>
           <span
             className="block text-2xl md:text-3xl tracking-[0.3em] my-2 md:my-4 font-sans font-light"
@@ -353,7 +353,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
               color: "oklch(0.78 0.13 80)",
             }}
           >
-            Abedin
+            Art
           </span>
         </h1>
 

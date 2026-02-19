@@ -68,7 +68,7 @@ export function InvitationCard() {
               letterSpacing: "-0.02em",
             }}
           >
-            Qefsere
+            Linda
           </h1>
           <p
             className="text-sm tracking-[0.5em] my-4 font-sans font-light"
@@ -84,7 +84,7 @@ export function InvitationCard() {
               letterSpacing: "-0.02em",
             }}
           >
-            Abedin
+            Art
           </h1>
         </motion.div>
 

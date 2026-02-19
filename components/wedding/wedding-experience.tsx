@@ -106,7 +106,7 @@ export function WeddingExperience() {
                 className="font-sans text-xs tracking-[0.3em] uppercase"
                 style={{ color: "oklch(0.5 0.04 80 / 0.6)" }}
               >
-                Qefsere & Abedin 2026
+                Linda & Art 2026
               </p>
             </footer>
           </motion.div>

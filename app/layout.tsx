@@ -16,8 +16,8 @@ const _greatVibes = Great_Vibes({
 })
 
 export const metadata: Metadata = {
-  title: 'Qefsere & Abedin',
-  description: 'Ftesë për festën e fejesës – Qefsere & Abedin',
+  title: 'Linda & Art',
+  description: 'Ftesë për festën e fejesës – Linda & Art',
   generator: 'v0.app',
   icons: {
     icon: [
