@@ -9,7 +9,7 @@ interface RsvpSectionProps {
   visible: boolean
 }
 
-const WHATSAPP_NUMBER = "38349658213"
+const WHATSAPP_NUMBER = "447723442982"
 
 export function RsvpSection({ visible }: RsvpSectionProps) {
   const [show, setShow] = useState(false)
