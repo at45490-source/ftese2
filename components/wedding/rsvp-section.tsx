@@ -27,7 +27,7 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
 
   const handleSubmit = () => {
     let text = "Përgjigje për ftesën e fejesës:\n\n"
-    text += response === "attending" ? "✅ Prano me gëzim" : "❌ Refuzoj me pendim"
+    text += response === "attending" ? "✅ Pranoj me gëzim" : "❌ Refuzoj me pendim"
     if (message.trim()) text += `\n\nMesazh: ${message.trim()}`
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank")
     setSubmitted(true)
@@ -78,7 +78,7 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
                 }}
               >
                 <Check className="h-4 w-4" />
-                <span>Prano me gëzim</span>
+                <span>Pranoj me gëzim</span>
               </button>
               <button
                 type="button"
