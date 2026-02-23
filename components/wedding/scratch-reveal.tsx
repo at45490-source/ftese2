@@ -322,10 +322,10 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
           "radial-gradient(ellipse at center, oklch(0.12 0.025 260) 0%, oklch(0.06 0.02 260) 60%, oklch(0.03 0.015 260) 100%)",
       }}
     >
-      {/* Emrat nën scratch layer */}
+      {/* Emrat nën scratch layer – titulli "Ne po fejohemi" më i madh, Lindi & Linda */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-0 pointer-events-none">
         <p
-          className="tracking-[0.4em] uppercase text-xs md:text-sm mb-6 font-sans font-light"
+          className="tracking-[0.4em] uppercase text-lg md:text-xl lg:text-2xl mb-6 font-sans font-light"
           style={{ color: "oklch(0.75 0.1 80 / 0.5)" }}
         >
           Ne po fejohemi
@@ -338,7 +338,7 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
               color: "oklch(0.78 0.13 80)",
             }}
           >
-            Linda
+            Lindi
           </span>
           <span
             className="block text-2xl md:text-3xl tracking-[0.3em] my-2 md:my-4 font-sans font-light"
@@ -353,20 +353,20 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
               color: "oklch(0.78 0.13 80)",
             }}
           >
-            Art
+            Linda
           </span>
         </h1>
 
         <AnimatePresence>
           {showSubtitle && (
             <motion.p
-              className="mt-8 tracking-[0.3em] uppercase text-xs md:text-sm font-sans font-light"
+              className="mt-8 tracking-[0.3em] uppercase text-base md:text-lg font-sans font-light"
               style={{ color: "oklch(0.75 0.1 80 / 0.7)" }}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
             >
-              Po fejohemi
+              Ne po fejohemi
             </motion.p>
           )}
         </AnimatePresence>

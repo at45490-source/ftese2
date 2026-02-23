@@ -174,7 +174,7 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
             <div className="flex items-center gap-3 mt-4">
               <div className="h-px w-10" style={{ background: "oklch(0.6 0.08 80 / 0.3)" }} />
               <span className="font-serif text-sm italic" style={{ color: "oklch(0.65 0.08 80 / 0.7)" }}>
-                Q & A
+                L & L
               </span>
               <div className="h-px w-10" style={{ background: "oklch(0.6 0.08 80 / 0.3)" }} />
             </div>

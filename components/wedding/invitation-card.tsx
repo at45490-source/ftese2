@@ -42,18 +42,18 @@ export function InvitationCard() {
           transition={{ delay: 0.4, duration: 0.8 }}
         />
 
-        {/* Pre-heading */}
+        {/* Pre-heading – titulli "Ne po fejohemi" më i madh */}
         <motion.p
-          className="text-[11px] tracking-[0.35em] uppercase mb-10 font-sans font-medium"
+          className="text-lg sm:text-xl md:text-2xl tracking-[0.35em] uppercase mb-10 font-sans font-medium"
           style={{ color: "oklch(0.7 0.04 80 / 0.9)" }}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
         >
-          Po fejohemi
+          Ne po fejohemi
         </motion.p>
 
-        {/* Emrat – si ftese-dasmash1, dizajn unik */}
+        {/* Emrat – Lindi & Linda */}
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 12 }}
@@ -68,7 +68,7 @@ export function InvitationCard() {
               letterSpacing: "-0.02em",
             }}
           >
-            Linda
+            Lindi
           </h1>
           <p
             className="text-sm tracking-[0.5em] my-4 font-sans font-light"
@@ -84,7 +84,7 @@ export function InvitationCard() {
               letterSpacing: "-0.02em",
             }}
           >
-            Art
+            Linda
           </h1>
         </motion.div>
 
