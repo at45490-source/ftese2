@@ -56,12 +56,12 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
 
             <div className="text-center">
               <h2
-                className="font-sans text-2xl font-semibold md:text-3xl"
-                style={{ color: "oklch(0.96 0.01 85)" }}
+                className="font-sans text-2xl sm:text-3xl md:text-4xl font-semibold"
+                style={{ color: "oklch(0.99 0.01 85)" }}
               >
                 Ju lutemi përgjigjuni
               </h2>
-              <p className="mt-2 font-sans text-sm" style={{ color: "oklch(0.68 0.05 80 / 0.9)" }}>
+              <p className="mt-2 font-sans text-base sm:text-lg" style={{ color: "oklch(0.9 0.04 85)" }}>
                 Do të na nderonte prania juaj.
               </p>
             </div>
@@ -70,27 +70,27 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
               <button
                 type="button"
                 onClick={() => setResponse("attending")}
-                className="flex items-center gap-2 rounded-sm border px-6 py-3 font-sans text-xs tracking-[0.2em] uppercase transition-all focus:outline-none focus:ring-1 focus:ring-oklch(0.65 0.1 80 / 0.5)"
+                className="flex items-center gap-2 rounded-sm border px-6 py-3 font-sans text-sm sm:text-base tracking-[0.2em] uppercase transition-all focus:outline-none focus:ring-1 focus:ring-oklch(0.65 0.1 80 / 0.5)"
                 style={{
                   borderColor: response === "attending" ? "oklch(0.7 0.1 80)" : "oklch(0.5 0.06 80 / 0.5)",
                   background: response === "attending" ? "oklch(0.7 0.1 80 / 0.2)" : "transparent",
-                  color: response === "attending" ? "oklch(0.9 0.06 80)" : "oklch(0.75 0.04 80)",
+                  color: response === "attending" ? "oklch(0.98 0.04 85)" : "oklch(0.88 0.04 85)",
                 }}
               >
-                <Check className="h-4 w-4" />
+                <Check className="h-5 w-5" />
                 <span>Prano me gëzim</span>
               </button>
               <button
                 type="button"
                 onClick={() => setResponse("not-attending")}
-                className="flex items-center gap-2 rounded-sm border px-6 py-3 font-sans text-xs tracking-[0.2em] uppercase transition-all focus:outline-none focus:ring-1 focus:ring-oklch(0.65 0.1 80 / 0.5)"
+                className="flex items-center gap-2 rounded-sm border px-6 py-3 font-sans text-sm sm:text-base tracking-[0.2em] uppercase transition-all focus:outline-none focus:ring-1 focus:ring-oklch(0.65 0.1 80 / 0.5)"
                 style={{
                   borderColor: response === "not-attending" ? "oklch(0.5 0.03 80 / 0.6)" : "oklch(0.5 0.06 80 / 0.5)",
                   background: response === "not-attending" ? "oklch(0.4 0.02 80 / 0.3)" : "transparent",
-                  color: response === "not-attending" ? "oklch(0.9 0.02 85)" : "oklch(0.7 0.04 80)",
+                  color: response === "not-attending" ? "oklch(0.98 0.02 85)" : "oklch(0.88 0.04 85)",
                 }}
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
                 <span>Refuzoj me pendim</span>
               </button>
             </div>
@@ -105,8 +105,8 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="rsvp-message"
-                    className="font-sans text-xs tracking-[0.2em] uppercase"
-                    style={{ color: "oklch(0.6 0.05 80 / 0.9)" }}
+                    className="font-sans text-sm sm:text-base tracking-[0.2em] uppercase font-medium"
+                    style={{ color: "oklch(0.9 0.04 85)" }}
                   >
                     Lini një mesazh (opsional)
                   </label>
@@ -157,14 +157,14 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
             </div>
             <div className="text-center">
               <h2
-                className="font-sans text-2xl font-semibold md:text-3xl"
-                style={{ color: "oklch(0.96 0.01 85)" }}
+                className="font-sans text-2xl sm:text-3xl md:text-4xl font-semibold"
+                style={{ color: "oklch(0.99 0.01 85)" }}
               >
                 {response === "attending" ? "Faleminderit!" : "Do të na mungoni"}
               </h2>
               <p
-                className="mt-3 max-w-xs font-sans text-sm leading-relaxed"
-                style={{ color: "oklch(0.7 0.04 80 / 0.9)" }}
+                className="mt-3 max-w-xs font-sans text-base sm:text-lg leading-relaxed"
+                style={{ color: "oklch(0.9 0.04 85)" }}
               >
                 {response === "attending"
                   ? "Jemi të gëzuar që do të na bashkoheni në festën tonë të fejesës. Prania juaj do ta bëjë atë vërtet të paharrueshme."
@@ -173,7 +173,7 @@ export function RsvpSection({ visible }: RsvpSectionProps) {
             </div>
             <div className="flex items-center gap-3 mt-4">
               <div className="h-px w-10" style={{ background: "oklch(0.6 0.08 80 / 0.3)" }} />
-              <span className="font-serif text-sm italic" style={{ color: "oklch(0.65 0.08 80 / 0.7)" }}>
+              <span className="font-serif text-base sm:text-lg italic font-medium" style={{ color: "oklch(0.9 0.04 85)" }}>
                 L & L
               </span>
               <div className="h-px w-10" style={{ background: "oklch(0.6 0.08 80 / 0.3)" }} />

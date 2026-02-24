@@ -42,10 +42,10 @@ export function InvitationCard() {
           transition={{ delay: 0.4, duration: 0.8 }}
         />
 
-        {/* Pre-heading – titulli "Ne po fejohemi" më i madh */}
+        {/* Pre-heading – titulli më i madh dhe më i dalluar sidomos në mobile */}
         <motion.p
-          className="text-lg sm:text-xl md:text-2xl tracking-[0.35em] uppercase mb-10 font-sans font-medium"
-          style={{ color: "oklch(0.7 0.04 80 / 0.9)" }}
+          className="text-xl sm:text-2xl md:text-3xl tracking-[0.35em] uppercase mb-10 font-sans font-semibold"
+          style={{ color: "oklch(0.96 0.04 85)" }}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
@@ -53,7 +53,7 @@ export function InvitationCard() {
           Ne po fejohemi
         </motion.p>
 
-        {/* Emrat – Lindi & Linda */}
+        {/* Emrat – më të mëdhenj në mobile, ngjyrë e qartë në background të errët */}
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 12 }}
@@ -61,26 +61,26 @@ export function InvitationCard() {
           transition={{ delay: 0.6, duration: 0.7 }}
         >
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight"
+            className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-light tracking-tight"
             style={{
               fontFamily: "var(--font-sans)",
-              color: "oklch(0.98 0.01 85)",
+              color: "oklch(0.99 0.01 85)",
               letterSpacing: "-0.02em",
             }}
           >
             Lindi
           </h1>
           <p
-            className="text-sm tracking-[0.5em] my-4 font-sans font-light"
-            style={{ color: "oklch(0.72 0.08 80 / 0.85)" }}
+            className="text-base sm:text-lg tracking-[0.5em] my-4 font-sans font-light"
+            style={{ color: "oklch(0.9 0.06 85)" }}
           >
             &
           </p>
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight"
+            className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-light tracking-tight"
             style={{
               fontFamily: "var(--font-sans)",
-              color: "oklch(0.98 0.01 85)",
+              color: "oklch(0.99 0.01 85)",
               letterSpacing: "-0.02em",
             }}
           >
@@ -104,7 +104,7 @@ export function InvitationCard() {
           ))}
         </motion.div>
 
-        {/* Date block – me kornizë të hollë, jo si dasmash1 */}
+        {/* Date block – tekst më i dalluar në mobile */}
         <motion.div
           className="w-full max-w-sm py-6 px-8 mb-12 text-center rounded-sm"
           style={{
@@ -116,23 +116,23 @@ export function InvitationCard() {
           transition={{ delay: 0.9, duration: 0.6 }}
         >
           <p
-            className="text-[10px] tracking-[0.35em] uppercase mb-2 font-sans font-medium"
-            style={{ color: "oklch(0.65 0.06 80 / 0.8)" }}
+            className="text-xs sm:text-sm tracking-[0.35em] uppercase mb-2 font-sans font-semibold"
+            style={{ color: "oklch(0.88 0.04 85)" }}
           >
             E Shtunë
           </p>
           <p
-            className="text-2xl sm:text-3xl font-light tracking-tight"
+            className="text-2xl sm:text-3xl md:text-3xl font-light tracking-tight"
             style={{
               fontFamily: "var(--font-sans)",
-              color: "oklch(0.96 0.01 85)",
+              color: "oklch(0.99 0.01 85)",
             }}
           >
             20 Shtator 2026
           </p>
           <p
-            className="text-sm mt-2 font-sans font-light"
-            style={{ color: "oklch(0.75 0.04 80 / 0.8)" }}
+            className="text-base sm:text-base mt-2 font-sans font-light"
+            style={{ color: "oklch(0.9 0.04 85)" }}
           >
             në orën shtatë mbremje
           </p>
@@ -147,14 +147,14 @@ export function InvitationCard() {
         >
           <div className="text-center">
             <p
-              className="text-lg sm:text-xl font-medium tracking-tight"
-              style={{ color: "oklch(0.97 0.01 85)" }}
+              className="text-xl sm:text-2xl font-semibold tracking-tight"
+              style={{ color: "oklch(0.99 0.01 85)" }}
             >
               Emerald Hotel
             </p>
             <p
-              className="text-sm mt-2 font-sans font-light leading-relaxed"
-              style={{ color: "oklch(0.72 0.04 80 / 0.85)" }}
+              className="text-base sm:text-lg mt-2 font-sans font-light leading-relaxed"
+              style={{ color: "oklch(0.88 0.04 85)" }}
             >
               Rruga Prishtinë-Skopje, Preoc, Prishtinë, Kosovë
             </p>
@@ -162,8 +162,8 @@ export function InvitationCard() {
 
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-center">
             <p
-              className="text-xs tracking-[0.2em] uppercase font-sans"
-              style={{ color: "oklch(0.65 0.06 80 / 0.8)" }}
+              className="text-sm sm:text-base tracking-[0.2em] uppercase font-sans font-medium"
+              style={{ color: "oklch(0.9 0.04 85)" }}
             >
               Ceremonia 19:00
             </p>
@@ -172,18 +172,18 @@ export function InvitationCard() {
               style={{ background: "oklch(0.6 0.08 80 / 0.3)" }}
             />
             <p
-              className="text-xs tracking-[0.2em] uppercase font-sans"
-              style={{ color: "oklch(0.65 0.06 80 / 0.8)" }}
+              className="text-sm sm:text-base tracking-[0.2em] uppercase font-sans font-medium"
+              style={{ color: "oklch(0.9 0.04 85)" }}
             >
               Pritja 18:00 - 19:00
             </p>
           </div>
         </motion.div>
 
-        {/* Quote – stil i thjeshtë */}
+        {/* Quote – më i dalluar në background të errët */}
         <motion.p
-          className="text-sm font-serif italic text-center max-w-xs mb-12 leading-relaxed"
-          style={{ color: "oklch(0.7 0.04 80 / 0.75)" }}
+          className="text-base sm:text-lg font-serif italic text-center max-w-xs mb-12 leading-relaxed"
+          style={{ color: "oklch(0.9 0.04 85)" }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.3, duration: 0.6 }}

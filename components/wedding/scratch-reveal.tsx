@@ -71,8 +71,8 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
     let cleared = 0
     const total = pixels.length / 4
 
-    for (let i = 3; i < pixels.length; i += 16) {
-      if (pixels[i] < 20) cleared += 4
+    for (let i = 3; i < pixels.length; i += 12) {
+      if (pixels[i] < 35) cleared += 4
     }
 
     return total === 0 ? 0 : (cleared / total) * 100
@@ -120,12 +120,12 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
           const py = lastPosRef.current.y + (dy * i) / steps
 
           ctx.beginPath()
-          ctx.arc(px, py, 40, 0, Math.PI * 2)
+          ctx.arc(px, py, 58, 0, Math.PI * 2)
           ctx.fill()
         }
       } else {
         ctx.beginPath()
-        ctx.arc(cx, cy, 40, 0, Math.PI * 2)
+        ctx.arc(cx, cy, 58, 0, Math.PI * 2)
         ctx.fill()
       }
 
@@ -277,18 +277,22 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
     setTimeout(() => onComplete(), 600)
   }, [onComplete])
 
-  // Përditëson vetëm përqindjen e zbuluar (shiriti i progresit). Ftesa hapet VETËM me butonin "Vazhdo".
+  // Përditëson përqindjen dhe auto-reveal kur përdoruesi e fshin mjaftueshëm qendrën (swipe më i lehtë).
   useEffect(() => {
     checkIntervalRef.current = setInterval(() => {
       if (revealedRef.current) return
       const pct = calculateRevealPercent()
       setRevealPercent(pct)
+      const centerPct = calculateCenterRevealPercent()
+      if (centerPct >= 18) {
+        triggerRevealAndComplete()
+      }
     }, 300)
 
     return () => {
       if (checkIntervalRef.current) clearInterval(checkIntervalRef.current)
     }
-  }, [calculateRevealPercent])
+  }, [calculateRevealPercent, calculateCenterRevealPercent, triggerRevealAndComplete])
 
   // Mouse handlers
   const handlePointerDown = useCallback(
@@ -322,35 +326,37 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
           "radial-gradient(ellipse at center, oklch(0.12 0.025 260) 0%, oklch(0.06 0.02 260) 60%, oklch(0.03 0.015 260) 100%)",
       }}
     >
-      {/* Emrat nën scratch layer – titulli "Ne po fejohemi" më i madh, Lindi & Linda */}
+      {/* Emrat nën scratch layer – titull dhe emra më të mëdhenj dhe më të dalluar (ngjyrë e qartë në background të zezë) */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-0 pointer-events-none">
         <p
-          className="tracking-[0.4em] uppercase text-lg md:text-xl lg:text-2xl mb-6 font-sans font-light"
-          style={{ color: "oklch(0.75 0.1 80 / 0.5)" }}
+          className="tracking-[0.4em] uppercase text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-6 font-sans font-medium"
+          style={{ color: "oklch(0.95 0.04 85)", textShadow: "0 0 20px oklch(0.2 0.02 260 / 0.5)" }}
         >
           Ne po fejohemi
         </p>
         <h1 className="text-center leading-none">
           <span
-            className="block text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light"
+            className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-light"
             style={{
               fontFamily: "var(--font-script)",
-              color: "oklch(0.78 0.13 80)",
+              color: "oklch(0.96 0.05 85)",
+              textShadow: "0 0 24px oklch(0.15 0.02 260 / 0.6), 0 2px 8px oklch(0.1 0.01 260 / 0.8)",
             }}
           >
             Lindi
           </span>
           <span
-            className="block text-2xl md:text-3xl tracking-[0.3em] my-2 md:my-4 font-sans font-light"
-            style={{ color: "oklch(0.75 0.1 80 / 0.6)" }}
+            className="block text-2xl sm:text-3xl md:text-4xl tracking-[0.3em] my-2 md:my-4 font-sans font-light"
+            style={{ color: "oklch(0.9 0.06 85)", textShadow: "0 0 12px oklch(0.2 0.02 260 / 0.4)" }}
           >
             &
           </span>
           <span
-            className="block text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light"
+            className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-light"
             style={{
               fontFamily: "var(--font-script)",
-              color: "oklch(0.78 0.13 80)",
+              color: "oklch(0.96 0.05 85)",
+              textShadow: "0 0 24px oklch(0.15 0.02 260 / 0.6), 0 2px 8px oklch(0.1 0.01 260 / 0.8)",
             }}
           >
             Linda
@@ -360,8 +366,8 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
         <AnimatePresence>
           {showSubtitle && (
             <motion.p
-              className="mt-8 tracking-[0.3em] uppercase text-base md:text-lg font-sans font-light"
-              style={{ color: "oklch(0.75 0.1 80 / 0.7)" }}
+              className="mt-8 tracking-[0.3em] uppercase text-lg sm:text-xl md:text-2xl font-sans font-medium"
+              style={{ color: "oklch(0.92 0.04 85)", textShadow: "0 0 16px oklch(0.2 0.02 260 / 0.4)" }}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
