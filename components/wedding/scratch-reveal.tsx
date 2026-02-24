@@ -277,22 +277,18 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
     setTimeout(() => onComplete(), 600)
   }, [onComplete])
 
-  // Përditëson përqindjen dhe auto-reveal kur përdoruesi e fshin mjaftueshëm qendrën (swipe më i lehtë).
+  // Përditëson vetëm përqindjen e zbuluar (shiriti i progresit). Faqja ndryshon VETËM kur klikohet "Vazhdo".
   useEffect(() => {
     checkIntervalRef.current = setInterval(() => {
       if (revealedRef.current) return
       const pct = calculateRevealPercent()
       setRevealPercent(pct)
-      const centerPct = calculateCenterRevealPercent()
-      if (centerPct >= 18) {
-        triggerRevealAndComplete()
-      }
     }, 300)
 
     return () => {
       if (checkIntervalRef.current) clearInterval(checkIntervalRef.current)
     }
-  }, [calculateRevealPercent, calculateCenterRevealPercent, triggerRevealAndComplete])
+  }, [calculateRevealPercent])
 
   // Mouse handlers
   const handlePointerDown = useCallback(
@@ -461,22 +457,27 @@ export function ScratchReveal({ onComplete }: ScratchRevealProps) {
         )}
       </AnimatePresence>
 
-      {/* Butoni "Vazhdo" – hap ftesën direkt nëse nuk hapet vetë */}
+      {/* Butoni "Vazhdo" – më i dalluar, faqja ndryshon vetëm kur klikohet */}
       <AnimatePresence>
         {showContinueBtn && !isRevealed && (
           <motion.button
             type="button"
             onClick={triggerRevealAndComplete}
-            className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 px-6 py-3 rounded-full text-sm tracking-[0.2em] uppercase font-sans font-light border transition-colors"
+            className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 px-8 py-4 rounded-full text-base sm:text-lg font-sans font-semibold tracking-[0.25em] uppercase border-2 transition-all shadow-lg active:scale-[0.98]"
             style={{
-              color: "oklch(0.85 0.1 80)",
-              borderColor: "oklch(0.75 0.1 80 / 0.6)",
-              background: "oklch(0.2 0.02 80 / 0.5)",
+              color: "oklch(0.12 0.02 260)",
+              borderColor: "oklch(0.85 0.1 85)",
+              background: "oklch(0.88 0.12 85)",
+              boxShadow: "0 4px 20px oklch(0.3 0.05 80 / 0.5), 0 0 0 1px oklch(0.9 0.08 85 / 0.3)",
             }}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            whileHover={{ background: "oklch(0.3 0.04 80 / 0.7)" }}
+            whileHover={{
+              background: "oklch(0.95 0.08 85)",
+              scale: 1.03,
+              boxShadow: "0 6px 24px oklch(0.4 0.08 80 / 0.6)",
+            }}
             whileTap={{ scale: 0.98 }}
           >
             Vazhdo →
